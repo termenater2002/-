@@ -1,69 +1,45 @@
 # Cactus Roulette · команда №7
 
-В интерфейсе проект называется «Помощник растений». Пользователь ведёт коллекцию кактусов, загружает фото, распознаёт вид, сравнивает снимки и собирает таймлапс. **Результат — MP4. Генерации GIF в этой версии нет.**
+[Открыть «Помощник растений»](https://d5dascc90h57ecoegp4j.g3ab4gln.apigw.yandexcloud.net/) · [Пример GIF](demo/result/cactus.gif) · [MP4](demo/result/cactus.mp4) · [Журнал запуска](demo/result/run.log)
 
-Мой вклад — [уточнить мой вклад].
+Я единственный разработчик проекта. Реализовал веб-интерфейс, API, обработчики фотографий и видео, облачную инфраструктуру и тесты. В коллекции можно распознавать виды кактусов, сравнивать фотографии и собирать анимации.
 
-## Сервисы и конфигурация
+## Индивидуальное задание
 
-| Компонент | Файлы |
+| Этап | Реализация |
 |---|---|
-| Браузер, API Gateway, FastAPI | `index.html`, `gateway.yaml`, `api.py` |
-| VPC, Managed PostgreSQL, Lockbox | `infra.py`, `schema.sql`, `common.py` |
-| Object Storage (S3), CORS, Message Queue, IAM, Container Registry | `services.py` |
-| ВМ, Docker Compose, публикация заданий, ML и FFmpeg | `machine.py`, `bootstrap.sh`, `Dockerfile`, `compose.yaml`, `worker.py`, `model/` |
-| Monium | `telemetry_setup.py`, `dashboard.py`, `alerts.json` |
+| Прямая загрузка в S3 | API выдаёт подписанную POST-форму на 15 минут. Браузер отправляет файл и поля формы в закрытый Yandex Object Storage. После подтверждения API проверяет файл. |
+| Выбор до пяти фото по ID | Клиент передаёт `photo_ids` и `format: "gif"` в `POST /api/v1/cacti/{id}/timelapses`. API проверяет владельца и уникальность снимков одного профиля. Задача и запись Outbox сохраняются в одной транзакции. Publisher отправляет задание в очередь `video-tasks`. |
+| Сборка GIF | Video Worker получает задание, загружает оригиналы из S3, собирает GIF в Pillow и сохраняет в S3. После `completed` метод `GET /api/v1/timelapses/{id}` выдаёт `gif_url` на 15 минут. |
 
-## Воспроизводимое демо без облака
+GIF принимает 1–5 снимков. Один даёт статичный файл, со второго появляется анимация. Отдельная кнопка «Создать таймлапс» сохраняет функцию из общего ТЗ команды — MP4/H.264 из 2–60 фото. Без поля `format` API по-прежнему создаёт MP4.
 
-Из корня распакованного проекта в Linux нужны `uv` и FFmpeg с libx264.
+## Демонстрация
+
+**Без установки** распакуйте ZIP и откройте [demo/index.html](demo/index.html) в браузере. Внутри пять исходных фотографий, оба результата, журналы и скриншоты. Фото разных экземпляров одного вида демонстрируют сборку кадров. [Источники и лицензии CC0](demo/sources.csv).
+
+**В приложении** создайте аккаунт и сохраните профиль кактуса с названием. Загрузите по одному файлы `demo/input/01.jpg` … `05.jpg`. Отметьте пять фото и нажмите «Создать GIF». В разделе «Таймлапсы» откройте GIF. Для MP4 отметьте снимки повторно и нажмите «Создать таймлапс». Кадры идут по времени загрузки.
+
+**Повторный запуск** из корня проекта в Linux требует uv и FFmpeg с libx264 и ffprobe. Для установки зависимостей нужен интернет.
 
 ```bash
 uv venv --python 3.12
 uv pip install -r requirements-dev.txt
-env -u TEST_URL TEST_IMAGE="$PWD/demo/cactus.jpg" .venv/bin/python test_flow.py
+env -u TEST_URL .venv/bin/python demo_run.py
 ```
 
-Тест использует [снимок iNaturalist, CC0](https://inaturalist-open-data.s3.amazonaws.com/photos/758075830/medium.jpg), временный PostgreSQL и эмуляцию S3 и очередей через Moto. Он создаёт две записи фото, запускает обработчик и удаляет тестовые данные. Признак успеха в терминале — `video, isolation and deletion ok`. Файл на диске не остаётся.
-
-## Запуск с нуля в Yandex Cloud
-
-**Создаёт платные ресурсы.** Стенд команды остановлен. Для нового стенда используйте чистую копию проекта и пустой каталог облака. Нужны зависимости выше, `ssh-keygen` и настроенный `yc` с правами создавать ресурсы и назначать роли. Замените значение `folder` в `infra.py` на ID нового каталога.
+Локальный прогон использует временный PostgreSQL, FastAPI TestClient и эмуляцию S3 и очередей через Moto. Для проверки реальной загрузки и очереди на действующем стенде выполните отдельно
 
 ```bash
-source .venv/bin/activate
-python infra.py
-python services.py
-python telemetry_setup.py
-python -c 'from infra import yc; print(yc("managed-postgresql cluster get", "cactus")["health"])'
+TEST_URL=https://d5dascc90h57ecoegp4j.g3ab4gln.apigw.yandexcloud.net .venv/bin/python demo_run.py
 ```
 
-Дождитесь `ALIVE`, повторяя последнюю команду. Если права очередей ещё не применились, повторите `python services.py`.
+Ожидайте `PASS` и файлы `cactus.gif`, `cactus.mp4`, `run.log` в `demo/run/`. Облачный тест удаляет созданный профиль растения и завершает сеанс. Тестовый аккаунт остаётся. Эталонный прогон и [журнал обработчика](demo/result/worker.log) хранятся отдельно в `demo/result/`.
 
-```bash
-python machine.py
-python release.py
-python dashboard.py
-export TEST_URL="$(python -c 'from infra import yc; print("https://" + yc("serverless api-gateway get", "cactus")["domain"])')"
-echo "$TEST_URL"
-```
+## Архитектура и конфигурация
 
-Дождитесь страницы входа по выведенному адресу. На ВМ `bootstrap.sh` создаёт `/opt/cactus/{.env,api.env,ml.env,video.env}` из параметров выпуска и Lockbox. `.env.example` служит справкой. В консоли Monium вручную создайте пять правил по `alerts.json`, заменив проект на `folder__<ID каталога>`. Каналы уведомлений отключены.
+![Компоненты приложения и обработка заданий](docs/architecture.svg)
 
-## Проверка в браузере
+[ВМ](docs/cloud/compute.png) · [PostgreSQL](docs/cloud/database.png) · [S3 и API Gateway](docs/cloud/storage.png) · [Очереди и реестр](docs/cloud/queues.png). Скриншоты содержат выбранные поля реальных ответов Yandex Cloud CLI и проверок SDK.
 
-1. Создайте аккаунт и профиль кактуса. Через «Добавить фото» загрузите пять JPEG по одному. В разделе «Сеть» браузера проверьте `POST /api/v1/photos/upload-url`, прямой POST в Object Storage и `POST /api/v1/photos/{id}/complete`.
-2. Отметьте пять снимков и нажмите «Создать таймлапс». В `POST /api/v1/cacti/{id}/timelapses` должны быть пять разных `photo_ids`. API возвращает HTTP 202, `task_id` и `timelapse_id`. Из таблицы `task_outbox` издатель отправляет задание в `video-tasks`.
-3. Обработчик читает выбранные фото из S3 по времени загрузки. После `completed` откройте «Таймлапсы» → «Смотреть» → «Открыть MP4». Ожидается около 5 секунд видео. `GET /api/v1/timelapses/{id}` выдаёт `video_url` на 15 минут. В бакете файл лежит в `timelapses/{user_id}/{timelapse_id}.mp4`.
-
-## Отличия от согласованного сценария
-
-| Обсуждали | Реализация, причина и проверка |
-|---|---|
-| Предподписанная ссылка | Подписанная POST-форма с URL и полями позволяет S3 ограничить размер файла (ТЗ, стр. 17). Загрузка остаётся прямой. На шаге 1 проверьте `upload.url` и `upload.fields`. |
-| До пяти фото по ID | Допустимы 2–60 фото одного кактуса (ТЗ, стр. 42). Пять проходят, шестое тоже, одно отклоняется. Повторите шаг 2 с шестью фото. Почему изменён предел — [уточнить причину]. |
-| GIF | FFmpeg создаёт MP4/H.264 (ТЗ, стр. 22). Требование получить GIF не выполнено. На шаге 3 проверьте расширение и тип `video/mp4`. Почему изменён формат — [уточнить причину]. |
-
-## Что сдать
-
-После заполнения пропусков выполните `.venv/bin/python pack.py`. Приложите `plant-helper.zip` с исходниками, конфигами, весами, этим README и воспроизводимым демо (`test_flow.py` и `demo/cactus.jpg`). Секреты, рабочие файлы окружения и `.deploy/` в архив не входят.
+[Развёртывание с нуля, сервисы и API](OPERATIONS.md) · [Шаблон окружения](.env.example) · [Проверки](ACCEPTANCE.md) · [Модели](ML.md). Для работы с действующим стендом создавать инфраструктуру заново не нужно.

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cactus Roulette · Результаты обработки</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:38px 5vw 64px;max-width:1300px;background:#f7f6ed;color:#173c34;font:17px/1.5 system-ui,sans-serif}
+header,nav,.split,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #b8c5b7;padding-bottom:18px;font-weight:650}
+h1{font-size:clamp(34px,5vw,62px);letter-spacing:-.05em;line-height:1.04;margin:38px 0 16px}
+h2{font-size:22px;margin:32px 0 12px}
+p{margin:6px 0 16px;max-width:820px}a{color:#165b49;text-underline-offset:4px}a:hover{color:#974807}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.grid img{display:block;width:100%;aspect-ratio:1.35;object-fit:cover;border-radius:12px}
+.grid a{font-size:14px;text-decoration:none}
+.split{align-items:flex-start;gap:28px}
+article{flex:1;min-width:min(100%,320px)}
+article img,video{object-fit:contain;display:block;width:100%;aspect-ratio:4/3;background:#171b18;border-radius:16px}
+footer{border-top:1px solid #b8c5b7;margin-top:30px;padding-top:22px}small{font-size:15px}
+@media(max-width:640px){.grid{grid-template-columns:repeat(3,1fr)}.split{gap:0}body{font-size:16px}}
+</style></head>
+<body>
+<header><span>Команда №7　 /　 Cactus Roulette</span><small>Проверка в Yandex Cloud · 18 декабря 2026</small></header>
+<h1>Пять снимков, два формата</h1>
+<p>Снимки загружены напрямую в Object Storage. Обработчик получил два задания из очереди и собрал файлы по времени загрузки. Оба задания завершились с первой попытки.</p>
+<h2>Исходные фотографии</h2>
+<div class="grid">
+<a href="input/01.jpg"><img src="input/01.jpg" alt="Кактус в горшке">01.jpg</a>
+<a href="input/02.jpg"><img src="input/02.jpg" alt="Кактус в саду">02.jpg</a>
+<a href="input/03.jpg"><img src="input/03.jpg" alt="Кактусы у скал">03.jpg</a>
+<a href="input/04.jpg"><img src="input/04.jpg" alt="Группа кактусов">04.jpg</a>
+<a href="input/05.jpg"><img src="input/05.jpg" alt="Кактусы на песке">05.jpg</a>
+</div>
+<small>Пять разных экземпляров одного вида. <a href="sources.csv">Источники и SHA-256 · CC0</a></small>
+<div class="split">
+<article><h2>GIF · 5 кадров</h2><img src="result/cactus.gif" alt="Анимация из пяти снимков"><p>720 × 540 · 1 секунда на кадр · повтор</p>
+<a href="result/cactus.gif" download>Скачать GIF</a> · Обработка 1,761 с</article>
+<article><h2>MP4 · 5 секунд</h2><video controls playsinline preload="metadata" src="result/cactus.mp4"></video><p>1280 × 720 · H.264 · 15 кадров/с</p>
+<a href="result/cactus.mp4" download>Скачать MP4</a> · Обработка 8,039 с</article>
+</div>
+<footer><nav><a href="result/run.log">Журнал запуска</a><a href="result/worker.log">Журнал обработчика</a><a href="../docs/architecture.svg">Архитектура</a></nav>
+<nav><a href="../docs/cloud/compute.png">ВМ</a><a href="../docs/cloud/database.png">База данных</a><a href="../docs/cloud/storage.png">S3 и шлюз</a><a href="../docs/cloud/queues.png">Очереди и реестр</a></nav></footer>
+</body></html>

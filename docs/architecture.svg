@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960" role="img" aria-labelledby="title">
+<title id="title">Cactus Roulette. Компоненты Yandex Cloud и путь задания</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0 0L7 3.5L0 7Z" fill="#287966"/></marker></defs>
+<rect width="1600" height="960" fill="#f5f7f3"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="42" y="49" text-anchor="start" font-size="34" fill="#173f38" font-weight="700">Cactus Roulette</text>
+<text x="42" y="85" text-anchor="start" font-size="21" fill="#173f38" font-weight="400">Архитектура приложения  /  Команда №7</text>
+<text x="1550" y="62" text-anchor="end" font-size="21" fill="#173f38" font-weight="700">Yandex Cloud   •   ru-central1-d</text>
+<rect x="802" y="115" width="412" height="630" rx="18" fill="#e1eee6" stroke="#c7d9d3" stroke-width="2"/>
+<text x="1008" y="148" text-anchor="middle" font-size="16" fill="#226756" font-weight="700">ВМ cactus   /   Docker Compose</text>
+<rect x="40" y="181" width="300" height="128" rx="18" fill="#134c42" stroke="#c7d9d3" stroke-width="2"/>
+<text x="60" y="216" text-anchor="start" font-size="22" fill="white" font-weight="700">Браузер</text>
+<text x="60" y="249" text-anchor="start" font-size="18" fill="#d7f0e2" font-weight="400">index.html</text>
+<text x="60" y="275" text-anchor="start" font-size="18" fill="#d7f0e2" font-weight="400">Выбор фото по ID</text>
+<rect x="449" y="181" width="245" height="128" rx="18" fill="#fff" stroke="#c7d9d3" stroke-width="2"/>
+<text x="469" y="216" text-anchor="start" font-size="22" fill="#123e37" font-weight="700">API Gateway</text>
+<text x="469" y="249" text-anchor="start" font-size="18" fill="#35534e" font-weight="400">HTTPS → HTTP</text>
+<text x="469" y="275" text-anchor="start" font-size="18" fill="#35534e" font-weight="400">VPC · порт 8000</text>
+<rect x="829" y="181" width="358" height="128" rx="18" fill="#fff" stroke="#c7d9d3" stroke-width="2"/>
+<text x="849" y="216" text-anchor="start" font-size="22" fill="#123e37" font-weight="700">API · FastAPI</text>
+<text x="849" y="249" text-anchor="start" font-size="18" fill="#35534e" font-weight="400">Форма S3, проверка файла</text>
+<text x="849" y="275" text-anchor="start" font-size="18" fill="#35534e" font-weight="400">Задачи, ссылки и статусы</text>
+<rect x="1293" y="181" width="268" height="187" rx="18" fill="#fff" stroke="#c7d9d3" stroke-width="2"/>
+<text x="1313" y="216" text-anchor="start" font-size="22" fill="#123e37" font-weight="700">PostgreSQL 16</text>
+<text x="1313" y="249" text-anchor="start" font-size="18" fill="#35534e" font-weight="400">Профили, снимки,</text>
+<text x="1313" y="275" text-anchor="start" font-size="18" fill="#35534e" font-weight="400">tasks, task_outbox,</text>
+<text x="1313" y="301" text-anchor="start" font-size="18" fill="#35534e" font-weight="400">timelapses,</text>
+<text x="1313" y="327" text-anchor="start" font-size="18" fill="#35534e" font-weight="400">timelapse_photos</text>
+<rect x="829" y="376" width="358" height="110" rx="18" fill="#fff" stroke="#c7d9d3" stroke-width="2"/>
+<text x="849" y="411" text-anchor="start" font-size="22" fill="#123e37" font-weight="700">Publisher</text>
+<text x="849" y="444" text-anchor="start" font-size="18" fill="#35534e" font-weight="400">Публикация и очистка</text>
+<rect x="401" y="370" width="310" height="175" rx="18" fill="#fff" stroke="#c7d9d3" stroke-width="2"/>
+<text x="421" y="405" text-anchor="start" font-size="22" fill="#123e37" font-weight="700">Message Queue</text>
+<text x="421" y="438" text-anchor="start" font-size="18" fill="#35534e" font-weight="400">ml-tasks  /  video-tasks</text>
+<text x="421" y="464" text-anchor="start" font-size="18" fill="#35534e" font-weight="400">Видимость 300 / 1800 с</text>
+<text x="421" y="490" text-anchor="start" font-size="18" fill="#35534e" font-weight="400">Отдельные DLQ после</text>
+<text x="421" y="516" text-anchor="start" font-size="18" fill="#35534e" font-weight="400">трёх получений</text>
+<rect x="829" y="539" width="358" height="83" rx="18" fill="#fff" stroke="#c7d9d3" stroke-width="2"/>
+<text x="849" y="574" text-anchor="start" font-size="22" fill="#123e37" font-weight="700">ML Worker</text>
+<text x="849" y="607" text-anchor="start" font-size="18" fill="#35534e" font-weight="400">DINOv2, U²-NetP, WebP</text>
+<rect x="829" y="642" width="358" height="83" rx="18" fill="#134c42" stroke="#c7d9d3" stroke-width="2"/>
+<text x="849" y="677" text-anchor="start" font-size="22" fill="white" font-weight="700">Video Worker</text>
+<text x="849" y="710" text-anchor="start" font-size="18" fill="#d7f0e2" font-weight="400">Pillow · GIF   /   FFmpeg · MP4</text>
+<rect x="40" y="566" width="300" height="159" rx="18" fill="#134c42" stroke="#c7d9d3" stroke-width="2"/>
+<text x="60" y="601" text-anchor="start" font-size="22" fill="white" font-weight="700">Object Storage</text>
+<text x="60" y="634" text-anchor="start" font-size="18" fill="#d7f0e2" font-weight="400">Закрытый бакет S3</text>
+<text x="60" y="660" text-anchor="start" font-size="18" fill="#d7f0e2" font-weight="400">Оригиналы, превью,</text>
+<text x="60" y="686" text-anchor="start" font-size="18" fill="#d7f0e2" font-weight="400">GIF и MP4</text>
+<path d="M343 245H445" fill="none" stroke="#287966" stroke-width="3" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text x="394" y="231" text-anchor="middle" font-size="16" fill="#226756" font-weight="700">HTTPS</text>
+<path d="M697 245H825" fill="none" stroke="#287966" stroke-width="3" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text x="761" y="231" text-anchor="middle" font-size="16" fill="#226756" font-weight="700">JSON</text>
+<path d="M1190 245H1289" fill="none" stroke="#287966" stroke-width="3" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text x="1240" y="231" text-anchor="middle" font-size="16" fill="#226756" font-weight="700">TLS</text>
+<path d="M1427 370V431H1192" fill="none" stroke="#287966" stroke-width="3" marker-end="url(#arrow)" />
+<text x="1335" y="417" text-anchor="middle" font-size="16" fill="#226756" font-weight="700">Outbox</text>
+<path d="M825 410H715" fill="none" stroke="#287966" stroke-width="3" marker-end="url(#arrow)" />
+<text x="768" y="395" text-anchor="middle" font-size="16" fill="#226756" font-weight="700">отправка</text>
+<path d="M714 476H758V580H825" fill="none" stroke="#287966" stroke-width="3" marker-end="url(#arrow)" />
+<path d="M758 580V662H825" fill="none" stroke="#287966" stroke-width="3" marker-end="url(#arrow)" />
+<text x="755" y="456" text-anchor="middle" font-size="16" fill="#226756" font-weight="700">задачи</text>
+<path d="M785 701H825" fill="none" stroke="#287966" stroke-width="3" marker-end="url(#arrow)" />
+<path d="M1191 581H1250V316H1289" fill="none" stroke="#287966" stroke-width="3" marker-end="url(#arrow)" />
+<path d="M1191 683H1250V581" fill="none" stroke="#287966" stroke-width="3" marker-end="url(#arrow)" />
+<text x="1270" y="567" text-anchor="start" font-size="18" fill="#173f38" font-weight="700">Результат и статус</text>
+<text x="1270" y="594" text-anchor="start" font-size="18" fill="#173f38" font-weight="400">в PostgreSQL</text>
+<path d="M182 313V562" fill="none" stroke="#287966" stroke-width="3" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text x="201" y="388" text-anchor="start" font-size="18" fill="#173f38" font-weight="700">Прямой POST</text>
+<text x="201" y="416" text-anchor="start" font-size="18" fill="#173f38" font-weight="400">и GET по ссылке</text>
+<text x="201" y="444" text-anchor="start" font-size="18" fill="#173f38" font-weight="400">на 15 минут</text>
+<path d="M344 701H785V608H825" fill="none" stroke="#287966" stroke-width="3" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text x="543" y="683" text-anchor="middle" font-size="16" fill="#226756" font-weight="700">Чтение фото · запись результата</text>
+<path d="M340 597H368V338H884V314" fill="none" stroke="#287966" stroke-width="3" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text x="554" y="330" text-anchor="middle" font-size="16" fill="#226756" font-weight="700">Проверка загрузки API</text>
+<rect x="40" y="786" width="1520" height="135" rx="18" fill="#e9eee9" stroke="#c7d9d3" stroke-width="2"/>
+<text x="65" y="827" text-anchor="start" font-size="21" fill="#173f38" font-weight="700">IAM и Lockbox</text>
+<text x="65" y="861" text-anchor="start" font-size="18" fill="#173f38" font-weight="400">Права сервисных аккаунтов</text>
+<text x="65" y="888" text-anchor="start" font-size="18" fill="#173f38" font-weight="400">и секреты контейнеров</text>
+<text x="557" y="827" text-anchor="start" font-size="21" fill="#173f38" font-weight="700">Container Registry</text>
+<text x="557" y="861" text-anchor="start" font-size="18" fill="#173f38" font-weight="400">Образы api, ml, video</text>
+<text x="557" y="888" text-anchor="start" font-size="18" fill="#173f38" font-weight="400">Сборка на ВМ при выпуске</text>
+<text x="1060" y="827" text-anchor="start" font-size="21" fill="#173f38" font-weight="700">Monium</text>
+<text x="1060" y="861" text-anchor="start" font-size="18" fill="#173f38" font-weight="400">Агент на ВМ → метрики и логи</text>
+<text x="1060" y="888" text-anchor="start" font-size="18" fill="#173f38" font-weight="400">Дашборд и пять правил</text>
+</g></svg>

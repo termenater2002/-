@@ -1,0 +1,47 @@
+2026-12-18T20:21:31.256+00:00  API https://d5dascc90h57ecoegp4j.g3ab4gln.apigw.yandexcloud.net
+2026-12-18T20:21:32.348+00:00  POST auth/register 200 request_id=d1fa92ec-21bd-4bc9-aa26-924b3d8477d4
+2026-12-18T20:21:32.602+00:00  POST cacti 200 request_id=09e455ee-8199-4ee9-af48-34f46fe2db78
+2026-12-18T20:21:32.831+00:00  POST photos/upload-url 200 request_id=5f7df09d-442d-4e13-a3f3-10d6202d565b
+2026-12-18T20:21:33.865+00:00  S3 POST 01.jpg 204 photo_id=c567a7d5-ddcb-46bc-a941-427dbab84fb3 sha256=1b8d24316693aef6e52b8d16dfdbff70339f244d857a562c6b11ea7694d8bbb0
+2026-12-18T20:21:34.210+00:00  POST photos/c567a7d5-ddcb-46bc-a941-427dbab84fb3/complete 200 request_id=042fac7a-dff1-4a2d-b588-5149a9be0475
+2026-12-18T20:21:34.437+00:00  POST photos/upload-url 200 request_id=f1e6fd18-2f9a-4b9a-8b9b-0dbd71ca7447
+2026-12-18T20:21:35.520+00:00  S3 POST 02.jpg 204 photo_id=ba0aae33-0571-42f7-ae5b-448693f9e181 sha256=5e509fa9b6d7effc2e5780a57e2d7a3b9508aa87c1790477c3cde96e9d459084
+2026-12-18T20:21:35.813+00:00  POST photos/ba0aae33-0571-42f7-ae5b-448693f9e181/complete 200 request_id=f5a47210-fc49-4402-ab9d-b14752b48949
+2026-12-18T20:21:36.200+00:00  POST photos/upload-url 200 request_id=e1a284f1-bb8a-4a4c-a28b-3a439bd8b23e
+2026-12-18T20:21:37.205+00:00  S3 POST 03.jpg 204 photo_id=5522788f-ffcc-4f9a-8b26-80373ae9ccf5 sha256=e614fcaec30c6bd39de47afdef8539bb50d8fc6edcd142c6ec6c5627490f5405
+2026-12-18T20:21:37.479+00:00  POST photos/5522788f-ffcc-4f9a-8b26-80373ae9ccf5/complete 200 request_id=183b899b-f1fd-4761-9620-b19f095ac01c
+2026-12-18T20:21:37.721+00:00  POST photos/upload-url 200 request_id=548c3ea2-ed05-4562-bcb8-d72d41044bf7
+2026-12-18T20:21:38.785+00:00  S3 POST 04.jpg 204 photo_id=754e3d8d-87f6-4278-8a2f-09f57f806e65 sha256=9a8602ad9b041170452555c8ebce272fddad172c119fb6c58b0e147de9d6775d
+2026-12-18T20:21:39.071+00:00  POST photos/754e3d8d-87f6-4278-8a2f-09f57f806e65/complete 200 request_id=b19ef8bc-debf-454c-907a-d6143a3f8145
+2026-12-18T20:21:39.282+00:00  POST photos/upload-url 200 request_id=73836aa0-b9ca-474f-9abb-a6c106d183f7
+2026-12-18T20:21:40.445+00:00  S3 POST 05.jpg 204 photo_id=f234387f-a59b-4e13-a2e7-2617113b97fb sha256=c7bc58c861cef34ed7db643d359a8b2236ba1563f19ecab564bfeb6cb5b785e9
+2026-12-18T20:21:40.742+00:00  POST photos/f234387f-a59b-4e13-a2e7-2617113b97fb/complete 200 request_id=a9de4716-0e3c-41b0-a75a-d0397d0fe6be
+2026-12-18T20:21:40.948+00:00  POST cacti/2ca1bc0c-959e-4fb7-bcb8-cf5b06128eed/timelapses 422 request_id=1972c144-b1cd-44f3-ad09-d41f5e00c10a
+2026-12-18T20:21:40.948+00:00  6 IDs rejected INVALID_PHOTO_SELECTION
+2026-12-18T20:21:41.171+00:00  POST cacti/2ca1bc0c-959e-4fb7-bcb8-cf5b06128eed/timelapses 202 request_id=de3a16d1-e8fc-40b0-b293-910b108eb7aa
+2026-12-18T20:21:41.171+00:00  gif task_id=74ac7742-babf-4b78-acea-0ae14bb24e96 timelapse_id=10de625b-9fff-4749-b323-038c5fd1648b pending_publish photo_ids=["f234387f-a59b-4e13-a2e7-2617113b97fb", "754e3d8d-87f6-4278-8a2f-09f57f806e65", "5522788f-ffcc-4f9a-8b26-80373ae9ccf5", "ba0aae33-0571-42f7-ae5b-448693f9e181", "c567a7d5-ddcb-46bc-a941-427dbab84fb3"]
+2026-12-18T20:21:41.374+00:00  POST cacti/2ca1bc0c-959e-4fb7-bcb8-cf5b06128eed/timelapses 202 request_id=9cb82fac-a2aa-46df-b53c-89068e28c073
+2026-12-18T20:21:41.612+00:00  GET tasks/74ac7742-babf-4b78-acea-0ae14bb24e96 200 request_id=644da4d9-3bdc-41a0-a1e9-120fea4aaa3c
+2026-12-18T20:21:41.613+00:00  state queued attempts 0
+2026-12-18T20:21:44.827+00:00  GET tasks/74ac7742-babf-4b78-acea-0ae14bb24e96 200 request_id=17cc768c-eb3b-4f3d-908a-fa901461f016
+2026-12-18T20:21:44.828+00:00  state completed attempts 1
+2026-12-18T20:21:45.037+00:00  GET timelapses/10de625b-9fff-4749-b323-038c5fd1648b 200 request_id=548d9cc7-530f-493b-9cb6-94cdb4c29f2c
+2026-12-18T20:21:47.603+00:00  GIF (720, 540) 5 frames x 1000 ms, loop=0, frame order verified
+2026-12-18T20:21:47.605+00:00  S3 GET 200 gif 1302159 bytes sha256=4fb853a5d5683712a231eb7c297c559dea0b377ba350254e54ea0532b7ffd49f
+2026-12-18T20:21:47.827+00:00  POST cacti/2ca1bc0c-959e-4fb7-bcb8-cf5b06128eed/timelapses 202 request_id=fc4c338c-b301-48b8-95f9-78bf5ac3abc1
+2026-12-18T20:21:47.827+00:00  mp4 task_id=1e0ba013-d2be-498c-86c7-89f7dc83542c timelapse_id=7f98ad9d-6633-40e2-862c-198d6a364520 pending_publish photo_ids=["f234387f-a59b-4e13-a2e7-2617113b97fb", "754e3d8d-87f6-4278-8a2f-09f57f806e65", "5522788f-ffcc-4f9a-8b26-80373ae9ccf5", "ba0aae33-0571-42f7-ae5b-448693f9e181", "c567a7d5-ddcb-46bc-a941-427dbab84fb3"]
+2026-12-18T20:21:48.103+00:00  POST cacti/2ca1bc0c-959e-4fb7-bcb8-cf5b06128eed/timelapses 202 request_id=90b3d91f-bd3f-43a4-94db-0628c748b47c
+2026-12-18T20:21:48.315+00:00  GET tasks/1e0ba013-d2be-498c-86c7-89f7dc83542c 200 request_id=b18e412c-c434-4cfe-ab6f-780dd303f18f
+2026-12-18T20:21:48.315+00:00  state pending_publish attempts 0
+2026-12-18T20:21:51.528+00:00  GET tasks/1e0ba013-d2be-498c-86c7-89f7dc83542c 200 request_id=44ae7c32-01c5-4b91-8d4b-93dbd5aab9df
+2026-12-18T20:21:51.528+00:00  state processing attempts 1
+2026-12-18T20:21:54.760+00:00  GET tasks/1e0ba013-d2be-498c-86c7-89f7dc83542c 200 request_id=736adaae-c2e6-4c85-a647-abce376011ae
+2026-12-18T20:21:54.760+00:00  state processing attempts 1
+2026-12-18T20:21:58.036+00:00  GET tasks/1e0ba013-d2be-498c-86c7-89f7dc83542c 200 request_id=9ffaba31-5db3-4a11-9bdd-d18242c4f6bf
+2026-12-18T20:21:58.036+00:00  state completed attempts 1
+2026-12-18T20:21:58.262+00:00  GET timelapses/7f98ad9d-6633-40e2-862c-198d6a364520 200 request_id=73c8980f-5cd6-450e-a8f3-88015ff8b43c
+2026-12-18T20:21:59.676+00:00  MP4 {"codec_name": "h264", "width": 1280, "height": 720, "r_frame_rate": "15/1", "duration": "5.000000", "nb_frames": "75"}
+2026-12-18T20:21:59.677+00:00  S3 GET 200 mp4 832470 bytes sha256=c904f084ea3fe07462592c165fe5e0de4eca179267646b29441b788e5cc9af9f
+2026-12-18T20:21:59.899+00:00  DELETE cacti/2ca1bc0c-959e-4fb7-bcb8-cf5b06128eed 200 request_id=e5834cbe-bb1c-4678-be4b-6377f83ace3f
+2026-12-18T20:22:00.129+00:00  POST auth/logout 200 request_id=245b4d4f-b1a2-41bf-83ca-d42d4eb4302c
+2026-12-18T20:22:00.129+00:00  PASS

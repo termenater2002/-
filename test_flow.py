@@ -4,45 +4,52 @@ from pathlib import Path
 import httpx
 
 
+def local_stack():
+    import tempfile, pgserver, boto3, moto
+    from fastapi.testclient import TestClient
+
+    folder = tempfile.TemporaryDirectory()
+    server = pgserver.get_server(Path(folder.name) / "pg", cleanup_mode="delete")
+    os.environ.update(
+        DATABASE_URL=server.get_uri(),
+        JWT_KEY=secrets.token_hex(32),
+        BUCKET="cactus-local",
+        AWS_ACCESS_KEY_ID="test",
+        AWS_SECRET_ACCESS_KEY="test",
+    )
+    mock = moto.mock_aws()
+    mock.start()
+    import common, worker, api
+
+    common.s3 = api.s3 = worker.s3 = boto3.client("s3", region_name="us-east-1")
+    common.s3.create_bucket(Bucket=common.bucket)
+    common.init()
+    common.queue = worker.queue = boto3.client("sqs", region_name="us-east-1")
+    import json
+
+    for kind in ("ml", "video"):
+        dlq = common.queue.create_queue(QueueName=kind + "-tasks-dlq")["QueueUrl"]
+        arn = common.queue.get_queue_attributes(
+            QueueUrl=dlq, AttributeNames=["QueueArn"]
+        )["Attributes"]["QueueArn"]
+        common.queue.create_queue(
+            QueueName=kind + "-tasks",
+            Attributes={
+                "RedrivePolicy": json.dumps(
+                    {"maxReceiveCount": "3", "deadLetterTargetArn": arn}
+                )
+            },
+        )
+    client = TestClient(api.app)
+    return client, folder, server, mock, common, worker, api
+
+
 def test_flow():
     url = os.getenv("TEST_URL")
     if not url:
-        import tempfile, pgserver, boto3, moto
-        from fastapi.testclient import TestClient
-
-        folder = tempfile.TemporaryDirectory()
-        server = pgserver.get_server(Path(folder.name) / "pg", cleanup_mode="delete")
-        os.environ.update(
-            DATABASE_URL=server.get_uri(),
-            JWT_KEY=secrets.token_hex(32),
-            BUCKET="cactus-local",
-            AWS_ACCESS_KEY_ID="test",
-            AWS_SECRET_ACCESS_KEY="test",
-        )
-        mock = moto.mock_aws()
-        mock.start()
-        import common, worker, api
-
-        common.s3 = api.s3 = worker.s3 = boto3.client("s3", region_name="us-east-1")
-        common.s3.create_bucket(Bucket=common.bucket)
-        common.init()
-        common.queue = worker.queue = boto3.client("sqs", region_name="us-east-1")
         import json
 
-        for kind in ("ml", "video"):
-            dlq = common.queue.create_queue(QueueName=kind + "-tasks-dlq")["QueueUrl"]
-            arn = common.queue.get_queue_attributes(
-                QueueUrl=dlq, AttributeNames=["QueueArn"]
-            )["Attributes"]["QueueArn"]
-            common.queue.create_queue(
-                QueueName=kind + "-tasks",
-                Attributes={
-                    "RedrivePolicy": json.dumps(
-                        {"maxReceiveCount": "3", "deadLetterTargetArn": arn}
-                    )
-                },
-            )
-        client = TestClient(api.app)
+        client, folder, server, mock, common, worker, api = local_stack()
     else:
         client = httpx.Client(base_url=url, timeout=40)
     token = ""
@@ -248,6 +255,24 @@ def test_flow():
         422,
     )
     call("DELETE", "cacti/" + other["id"])
+    route = path + "/timelapses"
+    call("POST", route, dict(format="png", photo_ids=[first]), 400)
+    for ids in ([], [first] * 6, [first, first]):
+        call("POST", route, dict(format="gif", photo_ids=ids), 422)
+    body = dict(format="gif", photo_ids=[first])
+    key = str(uuid.uuid4())
+    gif = call("POST", route, body, 202, key)
+    assert gif == call("POST", route, body, 202, key)
+    wait(gif["task_id"], "video")
+    gif_path = "timelapses/" + gif["timelapse_id"]
+    result = call("GET", gif_path)
+    assert result["gif_url"] and not result["video_url"]
+    assert (
+        result["format"] == "gif" and call("GET", route)["items"][0]["format"] == "gif"
+    )
+    if url:
+        assert httpx.get(result["gif_url"]).content.startswith(b"GIF")
+    print("gif ok", flush=True)
     movie = call("POST", path + "/timelapses", dict(photo_ids=[second, first]), 202)
     wait(movie["task_id"], "video")
     video_path = "timelapses/" + movie["timelapse_id"]
@@ -295,11 +320,14 @@ def test_flow():
     for target in [
         path,
         video_path,
+        gif_path,
         "photos/" + first + "/access-url",
         "tasks/" + movie["task_id"],
     ]:
         call("GET", target, status=403)
     token = owner
+    call("DELETE", gif_path)
+    call("GET", gif_path, status=404)
     call("DELETE", path)
     call("GET", path, status=404)
     if not url:

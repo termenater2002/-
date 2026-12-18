@@ -496,14 +496,20 @@ def handle(c, u, rid, m, path, b, params):
             if action == "timelapses":
                 return page(
                     c,
-                    "select id,id timelapse_id,task_id,created_at,photo_count,(select status from tasks where id=task_id) status from timelapses where cactus_id=%s",
+                    "select id,id timelapse_id,task_id,created_at,photo_count,right(storage_key,3) as format,(select status from tasks where id=task_id) status from timelapses where cactus_id=%s",
                     [cid],
                     params,
                 )
         if action == "timelapses" and m == "POST":
             ids = b.get("photo_ids")
             check(isinstance(ids, list), "photo_ids")
-            if len(ids) < 2:
+            fmt = b.get("format", "mp4")
+            check(fmt in ("mp4", "gif"), "format")
+            if fmt == "gif" and not 1 <= len(ids) <= 5:
+                raise Error(
+                    422, "INVALID_PHOTO_SELECTION", "Для GIF выберите от 1 до 5 снимков"
+                )
+            if fmt == "mp4" and len(ids) < 2:
                 raise Error(422, "INSUFFICIENT_PHOTOS", "Выберите минимум два снимка")
             if len(ids) > 60:
                 invalid()
@@ -521,6 +527,7 @@ def handle(c, u, rid, m, path, b, params):
                 "timelapse_creation",
                 cid,
                 timelapse_id=video,
+                format=fmt,
                 photo_ids=[x["id"] for x in rows],
             )
             c.execute(
@@ -530,7 +537,7 @@ def handle(c, u, rid, m, path, b, params):
                     cid,
                     u,
                     task["task_id"],
-                    f"timelapses/{u}/{video}.mp4",
+                    f"timelapses/{u}/{video}.{fmt}",
                     len(ids),
                 ),
             )
@@ -538,7 +545,7 @@ def handle(c, u, rid, m, path, b, params):
                 c.execute(
                     "insert into timelapse_photos values(%s,%s,%s)", (video, x["id"], i)
                 )
-            return dict(task, timelapse_id=video)
+            return dict(task, timelapse_id=video, format=fmt)
     if root == "timelapses" and key:
         v = own(c, root, key, u)
         if m == "DELETE":
@@ -548,13 +555,16 @@ def handle(c, u, rid, m, path, b, params):
             t = own(c, "tasks", v["task_id"], u)
             ready = t["status"] == "completed"
             storage = v.pop("storage_key")
+            fmt = storage.rsplit(".", 1)[-1]
             return dict(
                 v,
                 timelapse_id=v["id"],
                 status=t["status"],
                 completed_at=t["completed_at"],
                 error=t["error"],
-                video_url=signed(storage) if ready else None,
+                format=fmt,
+                video_url=signed(storage) if ready and fmt == "mp4" else None,
+                gif_url=signed(storage) if ready and fmt == "gif" else None,
                 url_expires_at=now() + timedelta(minutes=15) if ready else None,
             )
     raise Error(404, "RESOURCE_NOT_FOUND", "Путь не найден")

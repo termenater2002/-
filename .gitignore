@@ -7,3 +7,5 @@ __pycache__/
 .ruff_cache/
 .dataset/
 *.zip
+demo/run/
+telemetry.json

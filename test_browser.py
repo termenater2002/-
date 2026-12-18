@@ -38,6 +38,14 @@ def test_browser():
             p.get_by_text("Наблюдения по снимку").wait_for()
             for box in p.locator("input[type=checkbox]").all():
                 box.check()
+            click("Создать GIF")
+            p.locator("img[id^=v]").wait_for()
+            p.wait_for_function(
+                "document.querySelector('img[id^=v]')?.naturalWidth === 720"
+            )
+            print("mobile GIF visible", flush=True)
+            for box in p.locator("input[type=checkbox]").all():
+                box.check()
             click("Создать таймлапс")
             p.locator("video").wait_for()
             print("mobile video visible", flush=True)

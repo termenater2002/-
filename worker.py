@@ -107,6 +107,32 @@ def video(c, msg):
     ).fetchall()
     if len(frames) != movie["photo_count"]:
         raise Permanent("IMAGE_READ_ERROR")
+    fmt = msg.get("format", "mp4")  # Older queued tasks omitted the format.
+    if fmt not in ("gif", "mp4") or not movie["storage_key"].endswith("." + fmt):
+        raise Permanent("INVALID_FORMAT")
+    if fmt == "gif":
+        if not 1 <= len(frames) <= 5:
+            raise Permanent("INVALID_PHOTO_SELECTION")
+        images = []
+        for row in frames:
+            image = ImageOps.pad(
+                picture(row["storage_key"]), (720, 540), color="#171b18"
+            )
+            image.info.clear()
+            images.append(image.quantize(colors=256))
+        stream = io.BytesIO()
+        images[0].save(
+            stream,
+            format="GIF",
+            save_all=True,
+            append_images=images[1:],
+            loop=0,
+            duration=1000,
+            disposal=2,
+            optimize=False,
+        )
+        put(movie["storage_key"], stream.getvalue(), "image/gif")
+        return dict(timelapse_id=str(movie["id"]), format=fmt)
     with tempfile.TemporaryDirectory() as tmp:
         for i, row in enumerate(frames):
             im = picture(row["storage_key"])

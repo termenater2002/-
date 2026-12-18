@@ -635,15 +635,16 @@
     async function play(id) {
       const x = await api("timelapses/" + id);
       if(!$("#v"+id))return;
-      if (!x.video_url) {
+      const url = x.gif_url || x.video_url;
+      if (!url) {
         if (await watch(x.task_id)) return play(id);
         return;
       }
       const v = $("#v" + id);
       if (!v) return;
-      v.src = x.video_url;
+      v.src = url;
       v.hidden = false;
-      v.nextElementSibling.href = x.video_url;
+      v.nextElementSibling.href = url;
       v.nextElementSibling.hidden = false;
       setTimeout(() => {
         if (v.isConnected) play(id);
@@ -662,7 +663,7 @@
       show(`<button class=link onclick="home()">← Коллекция</button><div class=row><h1>${esc(x.name)}</h1><button class=alt id=edit>Изменить профиль</button></div>
  ${tips.items.map((t) => `<section class=tip><h2>${esc(t.title)}</h2>${esc(t.text)}</section>`).join("")}
  <section class=row>${file}<button id=add>Добавить фото</button></section>
- <div id=result></div><div class=row><h2>История · ${pics.length}</h2><button id=movie>Создать таймлапс</button></div><p class=muted>Отметьте от 2 до 60 фотографий для видео. Нажмите на фото, чтобы открыть оригинал.</p>
+ <div id=result></div><div class=row><h2>История · ${pics.length}</h2><div class=row><button id=gif>Создать GIF</button><button class=alt id=movie>Создать таймлапс</button></div></div><p class=muted>GIF · 1–5 фото (для анимации нужны хотя бы два). Видео MP4 · 2–60 фото. Кадры идут от старых к новым.</p><p id=selection aria-live=polite>Выбрано 0 фото.</p><p class=muted> Нажмите на фото, чтобы открыть оригинал.</p>
  <div class=grid>${pics
    .map(
      (
@@ -673,7 +674,7 @@
  <button class=danger onclick="remove('photos/${p.id}','${id}')">Удалить</button></div></article>`,
    )
    .join("")}</div>
- <h2 style="margin-top:32px">Таймлапсы</h2>${timelapses.map((t) => `<section><p>${t.photo_count} фото · ${new Date(t.created_at).toLocaleString("ru")}</p><video controls hidden id=v${t.id}></video><a hidden target=_blank>Открыть MP4</a><div class=row><button onclick="play('${t.id}')">${t.status === "completed" ? "Смотреть" : t.status === "failed" ? "Причина ошибки" : "Проверить готовность"}</button><button class=danger onclick="remove('timelapses/${t.id}','${id}')">Удалить видео</button></div></section>`).join("") || "<p>Здесь появятся готовые видео.</p>"}
+ <h2 style="margin-top:32px">Таймлапсы</h2>${timelapses.map((t) => `<section><p>${t.format === "gif" ? "GIF" : "MP4"} · ${t.photo_count} фото · ${new Date(t.created_at).toLocaleString("ru")}</p>${t.format === "gif" ? `<img alt="Анимация из фотографий кактуса" hidden id=v${t.id}>` : `<video controls hidden id=v${t.id}></video>`}<a hidden target=_blank rel=noopener>Открыть ${t.format === "gif" ? "GIF" : "MP4"}</a><div class=row><button onclick="play('${t.id}')">${t.status === "completed" ? "Смотреть" : t.status === "failed" ? "Причина ошибки" : "Проверить готовность"}</button><button class=danger onclick="remove('timelapses/${t.id}','${id}')">Удалить ${t.format === "gif" ? "GIF" : "MP4"}</button></div></section>`).join("") || "<p>Здесь появятся GIF и видео.</p>"}
  <button class=danger onclick="remove('${path}')">Удалить кактус</button>`);
       pics.forEach((p) => loadPhoto(p.id));
       $("#edit").onclick = () => edit(x);
@@ -687,19 +688,28 @@
           btn.disabled = false;
         }
       };
-      $("#movie").onclick = async (e) => {
+      for (const box of main.querySelectorAll(".pick input")) {
+        box.onchange = () => {
+          $("#selection").textContent = "Выбрано фото · " + main.querySelectorAll(".pick input:checked").length;
+        };
+      }
+      $("#gif").onclick = $("#movie").onclick = async (e) => {
+        const format = e.currentTarget.id === "gif" ? "gif" : "mp4";
         const photo_ids = Array.from(
           document.querySelectorAll("input:checked"),
           (el) => el.value,
         );
-        if (photo_ids.length < 2 || photo_ids.length > 60)
+        if (format === "gif" && (photo_ids.length < 1 || photo_ids.length > 5))
+          throw Error("Для GIF выберите от 1 до 5 снимков");
+        if (format === "mp4" && (photo_ids.length < 2 || photo_ids.length > 60))
           throw Error("Выберите от 2 до 60 снимков");
         const btn = e.target;
         btn.disabled = true;
         try {
-          const t = await api(path + "/timelapses", "POST", { photo_ids });
+          const t = await api(path + "/timelapses", "POST", { photo_ids, format });
           await profile(id);
           await play(t.timelapse_id);
+          $("#v"+t.timelapse_id)?.scrollIntoView({block:"center"});
         } finally {
           btn.disabled = false;
         }
