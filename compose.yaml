@@ -1,0 +1,43 @@
+x-base: &base
+  restart: unless-stopped
+  security_opt:
+    - no-new-privileges:true
+  cap_drop: [ALL]
+  volumes:
+    - ./ca.pem:/app/ca.pem:ro
+  logging:
+    options:
+      max-size: "10m"
+      max-file: "3"
+services:
+  api:
+    <<: *base
+    image: ${REGISTRY}/api:${TAG}
+    build: .
+    env_file: api.env
+    command: uvicorn api:app --host 0.0.0.0 --port 8000 --no-access-log
+    ports:
+      - "8000:8000"
+    mem_limit: 1152m
+  publisher:
+    <<: *base
+    image: ${REGISTRY}/api:${TAG}
+    env_file: api.env
+    command: python worker.py publisher
+    mem_limit: 256m
+  ml:
+    <<: *base
+    build: .
+    image: ${REGISTRY}/ml:${TAG}
+    env_file: ml.env
+    command: python worker.py ml
+    mem_limit: 1300m
+    cpus: 1
+  video:
+    <<: *base
+    build: .
+    image: ${REGISTRY}/video:${TAG}
+    env_file: video.env
+    command: python worker.py video
+    mem_limit: 768m
+    cpus: 0.7

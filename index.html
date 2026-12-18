@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Помощник растений</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f8f6ef;
+      color: #25392e;
+      font: 16px/1.5 system-ui;
+    }
+    header,
+    main {
+      max-width: 1080px;
+      margin: auto;
+      padding: 20px 5%;
+    }
+    header,
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header {
+      border-bottom: 1px solid #dddcd2;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0 0 16px;
+    }
+    h1 {
+      font: normal clamp(34px, 5vw, 56px) / 1.08 Georgia;
+      letter-spacing: -1px;
+      margin: 18px 0 28px;
+    }
+    h2 {
+      font: normal 27px Georgia;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit;
+      padding: 12px 17px;
+      border-radius: 16px;
+      border: 1px solid #d5dad1;
+      background: white;
+      max-width: 100%;
+    }
+    button {
+      cursor: pointer;
+      background: #375b45;
+      color: white;
+      border: 0;
+      font-weight: 550;
+    }
+    button:hover {
+      filter: brightness(0.91);
+    }
+    button:disabled {
+      opacity: 0.55;
+    }
+    button.alt,
+    nav button {
+      background: #e8ecdf;
+      color: #34533b;
+    }
+    .danger {
+      background: #f8e6db;
+      color: #893f34;
+    }
+    nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    nav button {
+      padding: 9px 13px;
+      font-size: 14px;
+    }
+    small,
+    .muted {
+      color: #667164;
+    }
+    section,
+    article,
+    form {
+      background: white;
+      border-radius: 24px;
+      padding: 24px;
+      margin: 15px 0;
+      box-shadow: 0 3px 16px #32432008;
+    }
+    form {
+      display: grid;
+      gap: 16px;
+      max-width: 560px;
+      margin: 24px auto;
+    }
+    label {
+      display: grid;
+      gap: 5px;
+      font-size: 15px;
+    }
+    img,
+    video {
+      width: 100%;
+      border-radius: 16px;
+      object-fit: cover;
+      aspect-ratio: 4/3;
+      background: #e9ece3;
+    }
+    video {
+      aspect-ratio: 16/9;
+    }
+    a {
+      color: #38593f;
+    }
+    .grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+    }
+    .grid article {
+      margin: 0;
+      padding: 14px;
+      overflow-wrap: anywhere;
+    }
+    .grid button {
+      font-size: 14px;
+      padding: 9px 12px;
+    }
+    .grid h2 {
+      margin: 10px 0 4px;
+    }
+    .grid .row {
+      margin-top: 8px;
+      gap: 6px;
+    }
+    .cover {
+      max-height: 380px;
+      object-fit: contain;
+    }
+    .tip {
+      background: #e1ead7;
+    }
+    .warn,
+    #error {
+      background: #fae4cd;
+      color: #793c1b;
+      padding: 14px;
+      border-radius: 16px;
+    }
+    #error:empty,
+    #progress:empty {
+      display: none;
+    }
+    #error,
+    #progress {
+      position: sticky;
+      top: 10px;
+      z-index: 5;
+      max-width: 640px;
+      margin: auto;
+    }
+    #progress {
+      padding: 12px;
+      background: #dce7ca;
+      border-radius: 16px;
+    }
+    .logo {
+      font: bold 22px Georgia;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .mark {
+      width: 12px;
+      height: 30px;
+      background: #58774c;
+      border-radius: 12px 12px 3px 3px;
+      position: relative;
+      margin: 0 10px;
+    }
+    .mark:after,
+    .mark:before {
+      content: "";
+      position: absolute;
+      border: 5px solid #58774c;
+      width: 6px;
+      height: 9px;
+      border-top: 0;
+      border-radius: 0 0 12px 12px;
+    }
+    .mark:before {
+      left: -10px;
+      top: 11px;
+      border-right: 0;
+    }
+    .mark:after {
+      right: -10px;
+      top: 6px;
+      border-left: 0;
+    }
+    .welcome {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 5%;
+      padding: 6% 0;
+    }
+    .welcome form {
+      width: 100%;
+    }
+    .art {
+      height: 190px;
+      background:
+        radial-gradient(circle at 62% 35%, #f8cb91 0 55px, transparent 56px),
+        #e3e9d8;
+      border-radius: 100px 100px 20px 20px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .art i {
+      transform: scale(4);
+      margin-top: 60px;
+    }
+    input[type="checkbox"] {
+      accent-color: #39583b;
+      width: 20px;
+      height: 20px;
+    }
+    .pick {
+      display: flex;
+      align-items: center;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    #result {
+      overflow-wrap: anywhere;
+    }
+    button.link {
+      background: none;
+      color: #375b45;
+      padding: 4px;
+      text-align: left;
+    }
+    @media (max-width: 680px) {
+      .welcome {
+        display: block;
+      }
+      .art {
+        height: 105px;
+      }
+      .art i {
+        transform: scale(2.6);
+        margin-top: 26px;
+      }
+      header,
+      main {
+        padding: 16px;
+      }
+      section,
+      form {
+        padding: 18px;
+      }
+      .welcome h1 {
+        margin-bottom: 10px;
+      }
+      .grid {
+        gap: 12px;
+      }
+      nav button {
+        font-size: 13px;
+      }
+    }
+  </style>
+  <header>
+    <div class="logo" onclick="home()">
+      <i class="mark"></i>Помощник растений
+    </div>
+    <nav></nav>
+  </header>
+  <div id="error" onclick="this.textContent=''"></div>
+  <div id="progress"></div>
+  <main></main>
+  <script>
+    const $ = (s) => document.querySelector(s),
+      main = $("main"),
+      esc = (s) =>
+        String(s ?? "").replace(
+          /[&<>"']/g,
+          (c) => "&#" + c.charCodeAt(0) + ";",
+        );
+    let navigation = 0;
+    let session = JSON.parse(sessionStorage.cactus || localStorage.cactus || "null"),
+      refreshing,
+      epoch = 0;
+    function save(s) {
+      session = s;
+      sessionStorage.cactus = JSON.stringify(s);
+      localStorage.removeItem("cactus");
+    }
+    save(session);
+    function error(e) {
+      $("#progress").textContent = "";
+      $("#error").textContent = e.message || String(e);
+    }
+    window.onunhandledrejection = (e) => error(e.reason);
+    function show(html) {
+      epoch++;
+      main.innerHTML = html;
+      $("#error").textContent = $("#progress").textContent = "";
+      $("nav").innerHTML = session
+        ? '<button onclick="home()">Коллекция</button><button onclick="inbox()">Советы</button><button onclick="account()">Профиль</button>'
+        : "";
+      window.scrollTo(0, 0);
+    }
+    async function api(
+      path,
+      method = "GET",
+      body,
+      key = crypto.randomUUID(),
+      retry = true,
+    ) {
+      const sentSession = session;
+      let r;
+      try {
+        r = await fetch("/api/v1/" + path, {
+          method,
+          headers: {
+            "Content-Type": "application/json",
+            "Idempotency-Key": key,
+            ...(session
+              ? { Authorization: "Bearer " + session.access_token }
+              : {}),
+          },
+          body: body ? JSON.stringify(body) : undefined,
+        });
+      } catch (e) {
+        if (retry && !path.startsWith("auth"))
+          return api(path, method, body, key, false);
+        throw Error("Проверьте соединение и повторите попытку");
+      }
+      const data = await r.json().catch(() => ({}));
+      if (r.status === 401 && session && retry && path !== "auth/refresh") {
+        if (sentSession !== session) return api(path, method, body, key, false);
+        refreshing ??= api(
+          "auth/refresh",
+          "POST",
+          { refresh_token: session.refresh_token },
+          undefined,
+          false,
+        )
+          .then((x) => save(x.tokens))
+          .catch((e) => {
+            save(null);
+            login();
+            throw e;
+          })
+          .finally(() => (refreshing = null));
+        await refreshing;
+        return api(path, method, body, key, false);
+      }
+      if (retry && [429,503].includes(r.status) && !path.startsWith("auth/") && ["GET","POST"].includes(method)) {
+        const seconds = Number(r.headers.get("Retry-After") || 10);
+        if (seconds > 0 && seconds <= 30) {
+          await new Promise(resolve=>setTimeout(resolve, seconds*1000));
+          if(session===sentSession) return api(path,method,body,key,false);
+        }
+      }
+      if (!r.ok)
+        throw Error(
+          data.error?.message ||
+            { 502: "Ошибка связи с сервером", 504: "Сервер не успел ответить" }[
+              r.status
+            ] ||
+            "Повторите попытку позднее",
+        );
+      return data;
+    }
+    async function all(path) {
+      let list = [],
+        cursor = "";
+      do {
+        const res = await api(
+          path +
+            (path.includes("?") ? "&" : "?") +
+            "limit=100&cursor=" +
+            encodeURIComponent(cursor),
+        );
+        list.push(...res.items);
+        cursor = res.next_cursor;
+      } while (cursor);
+      return list;
+    }
+    function login(register = false) {
+      show(
+        `<div class="welcome"><div><div class="art"><i class="mark"></i></div><h1>Ваши кактусы<br>в фотографиях</h1><p>Узнайте вид, сравните снимки и соберите таймлапс роста.</p></div><form><h2>${register ? "Создать аккаунт" : "Вход"}</h2><label>Электронная почта<input type=email required name=email autocomplete=email></label><label>Пароль<input type=password name=password minlength=8 maxlength=256 required placeholder="От 8 символов"></label><button>${register ? "Зарегистрироваться" : "Войти"}</button><button type=button class=alt onclick="login(${!register})">${register ? "Уже есть аккаунт" : "Создать аккаунт"}</button></form></div>`,
+      );
+      $("form").onsubmit = async (e) => {
+        e.preventDefault();
+        const x = await api(
+          "auth/" + (register ? "register" : "login"),
+          "POST",
+          Object.fromEntries(new FormData(e.target)),
+        );
+        save(x.tokens);
+        await home();
+      };
+    }
+    async function account() {
+      const nav = ++navigation;
+      const x = await api("users/me");
+      if (nav !== navigation) return;
+      show(
+        `<h1>Мой профиль</h1><section>${esc(x.email)}</section><button class=danger onclick="logout()">Выйти из аккаунта</button>`,
+      );
+    }
+    async function logout() {
+      navigation++;
+      await api("auth/logout", "POST");
+      save(null);
+      login();
+    }
+    async function inbox() {
+      const nav = ++navigation;
+      await api("notifications/refresh", "POST");
+      const items = await all("notifications");
+      if (nav !== navigation) return;
+      show(
+        "<h1>Советы по уходу</h1>" +
+          (items
+            .map(
+              (x) =>
+                `<section class="${x.is_read ? "" : "tip"}"><h2>${esc(x.name)}</h2><p>${esc(x.text)}</p>${x.is_read ? "Прочитано" : `<button onclick="api('notifications/${x.id}','PATCH',{is_read:true}).then(inbox)">Отметить прочитанным</button>`}</section>`,
+            )
+            .join("") || "Пока нет новых материалов"),
+      );
+    }
+    async function loadPhoto(id) {
+      const node = $("#p" + id);
+      if (!node) return;
+      const x = await api("photos/" + id + "/access-url");
+      if (!node.isConnected) return;
+      node.src = x.preview_url || x.url;
+      node.parentElement.href = x.url;
+      setTimeout(() => {
+        if (node.isConnected) loadPhoto(id);
+      }, 840000);
+    }
+    const photo = (id) =>
+      id
+        ? `<a target=_blank rel=noopener><img id="p${id}" alt="Фотография кактуса"></a>`
+        : "<div class=art><i class=mark></i></div>";
+    async function home() {
+      const nav = ++navigation;
+      if (!session) return login();
+      const items = await all("cacti");
+      if (nav !== navigation) return;
+      show(
+        `<div class=row><h1>Мои кактусы</h1><button onclick="edit()">＋ Добавить кактус</button></div><div class=grid>${items.map((x) => `<article>${photo(x.cover_photo_id)}<h2>${esc(x.name)}</h2><p class=muted>${esc(x.species_name || "Вид не выбран")}</p><button onclick="profile('${x.id}')">Открыть профиль</button></article>`).join("")}</div>` +
+          (items.length
+            ? ""
+            : "<section class=tip><h2>Начните с первого растения</h2>Загрузите фотографию или укажите название. Вид можно выбрать позже.</section>"),
+      );
+      items
+        .filter((x) => x.cover_photo_id)
+        .forEach((x) => loadPhoto(x.cover_photo_id));
+    }
+    const file =
+      '<label>Фотография · до 10 МБ<input type=file accept="image/jpeg,image/png,image/webp" id=file></label>';
+    async function upload(f, cactus_id, again = true) {
+      if (
+        !f ||
+        f.size > 10485760 ||
+        !["image/png", "image/jpeg", "image/webp"].includes(f.type)
+      )
+        throw Error("Выберите JPEG, PNG или WebP до 10 МБ");
+      $("#progress").textContent = "Загружаем фотографию…";
+      const x = await api("photos/upload-url", "POST", {
+        cactus_id,
+        purpose: cactus_id ? "condition_analysis" : "species_recognition",
+        file_size_bytes: f.size,
+        content_type: f.type,
+      });
+      const data = new FormData();
+      Object.entries(x.upload.fields).forEach(([k, v]) => data.append(k, v));
+      data.append("file", f);
+      let r;
+      try {
+        r = await fetch(x.upload.url, { method: "POST", body: data });
+      } catch {
+        r = await fetch(x.upload.url, { method: "POST", body: data });
+      }
+      if (!r.ok) {
+        if (again && r.status === 403) return upload(f, cactus_id, false);
+        throw Error("Хранилище отклонило файл");
+      }
+      return api("photos/" + x.photo_id + "/complete", "POST");
+    }
+    async function watch(id) {
+      let delay = 3000,
+        start = Date.now(),
+        view = epoch;
+      while (view === epoch) {
+        const t = await api("tasks/" + id);
+        if(view!==epoch) return;
+        if (t.status === "completed") {
+          $("#progress").textContent = "";
+          return t.result;
+        }
+        if (t.status === "failed") throw Error(t.error.message);
+        $("#progress").textContent =
+          Date.now() - start > 120000
+            ? "Задача продолжает выполняться…"
+            : "Обработка · " +
+              {
+                queued: "в очереди",
+                processing: "в работе",
+                retrying: "повторная попытка",
+                pending_publish: "отправка",
+              }[t.status];
+        await new Promise((resolve) => setTimeout(resolve, delay));
+        delay = Math.min(10000, delay + 1000);
+      }
+    }
+    async function edit(x = {}) {
+      const nav = ++navigation;
+      const species = await all("species");
+      if (nav !== navigation) return;
+      show(
+        `<form><h2>${x.id ? "Изменить профиль" : "Добавить кактус"}</h2>${x.id ? "" : file + "<div id=result></div>"}<label>Название<input required maxlength=100 id=name value="${esc(x.name)}" placeholder="Например, Григорий"></label><label>Поиск вида<input id=search placeholder="Начните вводить название"></label><label>Вид<select id=species></select></label><button id=save>Сохранить</button><button type=button class=alt onclick="home()">Отмена</button></form>`,
+      );
+      const options = (rows) =>
+        ($("#species").innerHTML =
+          '<option value="">Выбрать позже</option>' +
+          rows
+            .map((s) => `<option value="${s.id}">${esc(s.name)}</option>`)
+            .join(""));
+      options(species);
+      $("#species").value = x.species_id || "";
+      $("#search").oninput = async (e) => {
+        const q = e.target.value,
+          rows = await all("species?query=" + encodeURIComponent(q));
+        if ($("#search")?.value === q) options(rows);
+      };
+      window.pickSpecies = (id) => {
+        $("#search").value = "";
+        options(species);
+        $("#species").value=id;
+      };
+      let pid;
+      if (!x.id)
+        $("#file").onchange = async (e) => {
+          const input = e.target;
+          input.disabled = $("#save").disabled = true;
+          pid = null;
+          try {
+            const p = await upload(input.files[0]);
+            pid = p.photo_id;
+            const a = await watch(p.task.task_id);
+            if (!a) return;
+            $("#result").innerHTML =
+              (a.warnings.length
+                ? "<p class=warn>Низкая уверенность или качество кадра. Проверьте вид вручную.</p>"
+                : "") +
+              (a.detected_species
+                ? "<p>Подтвердите подходящий вариант</p>"
+                : "Вид не определён") +
+              [a.detected_species, ...a.alternatives]
+                .filter(Boolean)
+                .map(
+                  (s) =>
+                    `<button type=button class=link onclick="pickSpecies('${s.species_id}')">${esc(s.name)} · ${Math.round(s.confidence * 100)}%</button>`,
+                )
+                .join(" ");
+          } finally {
+            if (input.isConnected) input.disabled = $("#save").disabled = false;
+          }
+        };
+      $("form").onsubmit = async (e) => {
+        e.preventDefault();
+        const btn = $("#save");
+        btn.disabled = true;
+        try {
+          const y = await api(
+            x.id ? "cacti/" + x.id : "cacti",
+            x.id ? "PATCH" : "POST",
+            {
+              name: $("#name").value,
+              species_id: $("#species").value || null,
+              photo_id: pid,
+              expected_version: x.version,
+            },
+          );
+          await profile(y.id);
+        } finally {
+          btn.disabled = false;
+        }
+      };
+    }
+    async function report(pid, id) {
+      const view=epoch;
+      if (!id)
+        id = (await api("photos/" + pid + "/analysis", "POST", {})).task_id;
+      if (view!==epoch) return;
+      const a = await watch(id);
+      if (!a) return;
+      $("#result").innerHTML =
+        `<section class=tip><h2>Наблюдения по снимку</h2><small>Уверенность ${Math.round(a.confidence * 100)}% · ${a.quality.is_sufficient ? "качество достаточное" : "низкое качество"}</small>${[...a.visual_observations.map((v) => v.description), ...a.changes, ...a.recommendations].map((t) => "<p>" + esc(t) + "</p>").join("")}<small>Оценка относится к кадру. Диагноз по фотографии не ставится.</small></section>`;
+      $("#result").scrollIntoView();
+    }
+    async function remove(path, cid) {
+      if (!confirm("Удалить без возможности восстановления?")) return;
+      const nav = ++navigation;
+      await api(path, "DELETE");
+      if (nav !== navigation) return;
+      return cid ? profile(cid) : home();
+    }
+    async function play(id) {
+      const x = await api("timelapses/" + id);
+      if(!$("#v"+id))return;
+      if (!x.video_url) {
+        if (await watch(x.task_id)) return play(id);
+        return;
+      }
+      const v = $("#v" + id);
+      if (!v) return;
+      v.src = x.video_url;
+      v.hidden = false;
+      v.nextElementSibling.href = x.video_url;
+      v.nextElementSibling.hidden = false;
+      setTimeout(() => {
+        if (v.isConnected) play(id);
+      }, 840000);
+    }
+    async function profile(id) {
+      const nav = ++navigation;
+      const path = "cacti/" + id;
+      const [x, pics, timelapses, tips] = await Promise.all([
+        api(path),
+        all(path + "/history"),
+        all(path + "/timelapses"),
+        api(path + "/recommendations").catch(() => ({ items: [] })),
+      ]);
+      if (nav !== navigation) return;
+      show(`<button class=link onclick="home()">← Коллекция</button><div class=row><h1>${esc(x.name)}</h1><button class=alt id=edit>Изменить профиль</button></div>
+ ${tips.items.map((t) => `<section class=tip><h2>${esc(t.title)}</h2>${esc(t.text)}</section>`).join("")}
+ <section class=row>${file}<button id=add>Добавить фото</button></section>
+ <div id=result></div><div class=row><h2>История · ${pics.length}</h2><button id=movie>Создать таймлапс</button></div><p class=muted>Отметьте от 2 до 60 фотографий для видео. Нажмите на фото, чтобы открыть оригинал.</p>
+ <div class=grid>${pics
+   .map(
+     (
+       p,
+     ) => `<article>${photo(p.id)}<label class=pick><input type=checkbox value="${p.id}">${new Date(p.uploaded_at).toLocaleString("ru")}${p.id === x.cover_photo_id ? " · обложка" : ""}</label>
+ <div class=row><button onclick="report('${p.id}')">Анализ</button>${p.analysis_id ? `<button class=alt onclick="report('${p.id}','${p.analysis_id}')">Результат</button>` : ""}
+ <button class=alt onclick="api('${path}','PATCH',{cover_photo_id:'${p.id}',expected_version:${x.version}}).then(()=>profile('${id}'))">На обложку</button>
+ <button class=danger onclick="remove('photos/${p.id}','${id}')">Удалить</button></div></article>`,
+   )
+   .join("")}</div>
+ <h2 style="margin-top:32px">Таймлапсы</h2>${timelapses.map((t) => `<section><p>${t.photo_count} фото · ${new Date(t.created_at).toLocaleString("ru")}</p><video controls hidden id=v${t.id}></video><a hidden target=_blank>Открыть MP4</a><div class=row><button onclick="play('${t.id}')">${t.status === "completed" ? "Смотреть" : t.status === "failed" ? "Причина ошибки" : "Проверить готовность"}</button><button class=danger onclick="remove('timelapses/${t.id}','${id}')">Удалить видео</button></div></section>`).join("") || "<p>Здесь появятся готовые видео.</p>"}
+ <button class=danger onclick="remove('${path}')">Удалить кактус</button>`);
+      pics.forEach((p) => loadPhoto(p.id));
+      $("#edit").onclick = () => edit(x);
+      $("#add").onclick = async (e) => {
+        const btn = e.target;
+        btn.disabled = true;
+        try {
+          await upload($("#file").files[0], id);
+          await profile(id);
+        } finally {
+          btn.disabled = false;
+        }
+      };
+      $("#movie").onclick = async (e) => {
+        const photo_ids = Array.from(
+          document.querySelectorAll("input:checked"),
+          (el) => el.value,
+        );
+        if (photo_ids.length < 2 || photo_ids.length > 60)
+          throw Error("Выберите от 2 до 60 снимков");
+        const btn = e.target;
+        btn.disabled = true;
+        try {
+          const t = await api(path + "/timelapses", "POST", { photo_ids });
+          await profile(id);
+          await play(t.timelapse_id);
+        } finally {
+          btn.disabled = false;
+        }
+      };
+    }
+    home();
+  </script>
+</html>

@@ -1,0 +1,18 @@
+{
+  "configuration": "Monium console, manual snapshot, 2026-12-12",
+  "project": "folder__b1g1d1akaj34fqsj286i",
+  "service": "cactus",
+  "window_seconds": 180,
+  "delay_seconds": 30,
+  "aggregation": "last",
+  "comparison": ">",
+  "missing_data": {"policy":"strict","no_points":"Warning","no_metrics":"Warning"},
+  "channels": [],
+  "rules": [
+    {"name":"Кактусы · очередь ML","metric":"cactus.ml_seconds","warning":300,"alarm":330},
+    {"name":"Кактусы · очередь видео","metric":"cactus.video_seconds","warning":900,"alarm":990},
+    {"name":"Кактусы · ошибки за 15 минут","metric":"cactus.failures","warning":5,"alarm":10},
+    {"name":"Кактусы · диск ВМ","metric":"cactus.disk","warning":80,"alarm":90},
+    {"name":"Кактусы · подключения PostgreSQL","metric":"cactus.connections","warning":80,"alarm":90}
+  ]
+}

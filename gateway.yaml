@@ -1,0 +1,25 @@
+openapi: 3.0.0
+info:
+  title: Cactus
+  version: 1.0.0
+paths:
+  /:
+    get:
+      x-yc-apigateway-integration:
+        type: http
+        url: http://10.10.3.10:8000/
+  /{path+}:
+    x-yc-apigateway-any-method:
+      parameters:
+        - name: path
+          in: path
+          required: true
+          schema:
+            type: string
+      x-yc-apigateway-integration:
+        type: http
+        url: http://10.10.3.10:8000/{path}
+        headers:
+          '*': '*'
+        query:
+          '*': '*'

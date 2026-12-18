@@ -1,0 +1,26 @@
+{
+  "same": {
+    "total": 89,
+    "matched": 61,
+    "median_pp": 0.0,
+    "p95_pp": 0.0
+  },
+  "exposure": {
+    "total": 89,
+    "matched": 61,
+    "median_pp": 0.05002501250625322,
+    "p95_pp": 0.3772813440880207
+  },
+  "angle": {
+    "total": 89,
+    "matched": 49,
+    "median_pp": 0.21085532843818228,
+    "p95_pp": 1.3462231611699886
+  },
+  "outside_mask": {
+    "total": 89,
+    "matched": 55,
+    "median_pp": 0.0,
+    "p95_pp": 0.013187053342770259
+  }
+}

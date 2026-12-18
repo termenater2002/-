@@ -1,0 +1,15 @@
+high 72 / 77
+low 2 / 12
+research 37 / 43
+abstentions 0
+Mammillaria [10, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0]
+Rebutia [2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+Echinocactus grusonii [2, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0]
+Opuntia microdasys [1, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0]
+Schlumbergera truncata [0, 0, 0, 0, 11, 0, 0, 0, 0, 0, 0]
+Astrophytum myriostigma [0, 2, 0, 0, 0, 1, 0, 1, 0, 0, 0]
+Gymnocalycium mihanovichii [0, 0, 0, 0, 0, 0, 3, 0, 1, 0, 0]
+Cereus repandus [1, 0, 1, 0, 0, 0, 0, 8, 1, 0, 0]
+Echinopsis oxygona [1, 0, 0, 0, 0, 0, 1, 0, 9, 0, 0]
+Rhipsalis baccifera [0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 0]
+N=89 Top-1=0.8315 Top-3=0.9551 Macro F1=0.7756

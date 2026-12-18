@@ -1,0 +1,10 @@
+fastapi==0.168.0
+uvicorn==0.56.0
+psycopg[binary]==3.3.10
+boto3==1.44.23
+pillow==13.0.0
+numpy==2.5.5
+onnxruntime==1.32.0
+pyjwt==2.15.1
+argon2-cffi==25.1.0
+email-validator==2.4.0

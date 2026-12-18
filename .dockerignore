@@ -1,0 +1,9 @@
+*
+!*.py
+!requirements.txt
+!schema.sql
+!species.json
+!index.html
+!model/dino.onnx
+!model/head.npz
+!model/u2netp.onnx
