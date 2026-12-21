@@ -6,43 +6,6 @@ from functools import lru_cache
 catalog = json.load(open("species.json"))
 
 
-def unit(x):
-    return x / np.maximum(np.linalg.norm(x, axis=-1, keepdims=True), 1e-8)
-
-
-def model(kind):
-    import onnxruntime as rt
-
-    cfg = rt.SessionOptions()
-    cfg.intra_op_num_threads = 2
-    return rt.InferenceSession(
-        "model/" + kind + "_model_quantized.onnx",
-        cfg,
-        providers=["CPUExecutionProvider"],
-    )
-
-
-def prepare():
-    from tokenizers import Tokenizer
-
-    tokenizer = Tokenizer.from_file("model/tokenizer.json")
-    encoder = model("text")
-    labels = [f"{k} cactus, {v[0]}" for k, v in catalog.items()] + [
-        "an object or landscape without plants",
-        "a person or animal",
-        "a leafy houseplant",
-        "a succulent without spines",
-    ]
-    embeddings = []
-    for label in labels:
-        vectors = []
-        for prefix in ["a close up photo of ", "a photo of "]:
-            ids = np.array([tokenizer.encode(prefix + label).ids], dtype=np.int64)
-            vectors.append(unit(encoder.run(None, {"input_ids": ids})[0])[0])
-        embeddings.append(np.mean(vectors, axis=0))
-    np.save("model/labels.npy", unit(np.array(embeddings)))
-
-
 @lru_cache
 def head():
     with np.load("model/head.npz") as data:
@@ -53,7 +16,7 @@ def head():
 
 def predict(im):
     weights, bias, temperature = head()
-    vector = embed(im, "dino", "model/dino.onnx")
+    vector = embed(im, "model/dino.onnx")
     return softmax((weights @ vector + bias) / temperature)
 
 
@@ -115,7 +78,3 @@ def analyze(im, msg, previous, species):
             else "Сохраняйте одинаковые фон, освещение и расстояние до растения."
         ],
     )
-
-
-if __name__ == "__main__":
-    prepare()

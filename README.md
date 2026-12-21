@@ -42,4 +42,4 @@ TEST_URL=https://d5dascc90h57ecoegp4j.g3ab4gln.apigw.yandexcloud.net .venv/bin/p
 
 [ВМ](docs/cloud/compute.png) · [PostgreSQL](docs/cloud/database.png) · [S3 и API Gateway](docs/cloud/storage.png) · [Очереди и реестр](docs/cloud/queues.png). Скриншоты содержат выбранные поля реальных ответов Yandex Cloud CLI и проверок SDK.
 
-[Развёртывание с нуля, сервисы и API](OPERATIONS.md) · [Шаблон окружения](.env.example) · [Проверки](ACCEPTANCE.md) · [Модели](ML.md). Для работы с действующим стендом создавать инфраструктуру заново не нужно.
+[Развёртывание с нуля, сервисы и API](OPERATIONS.md) · [Шаблон окружения](.env.example) · [Проверки](OPERATIONS.md#проверки). Для работы с действующим стендом создавать инфраструктуру заново не нужно.

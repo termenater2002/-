@@ -9,3 +9,5 @@ __pycache__/
 *.zip
 demo/run/
 telemetry.json
+
+/load-results.json
